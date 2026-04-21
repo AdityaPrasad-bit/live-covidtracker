@@ -7,7 +7,7 @@ export const Covid = () => {
     const getCovidData=async ()=>{
      try{
         const res=await fetch('https://api.covid19india.org/data.json');
-        const actualData=await res.json();
+        if (!res.ok) throw new Error('Network response was not ok'); const actualData=await res.json();
         console.log(actualData.statewise[0]);
         setData(actualData.statewise[0])
     } 
@@ -37,7 +37,7 @@ export const Covid = () => {
                     <div className="card_main">
                         <div className="card_inner">
                             <p className="card_name"><span>TOTAL</span>RECOVERED</p>
-                            <p className="card_total card_small">{data.recovered}</p>
+                            <p className="card_total card_small">{data.recovered || 'N/A'}</p>
                         </div>
                     </div>
                 </li>
